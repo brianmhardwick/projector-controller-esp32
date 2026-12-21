@@ -1,0 +1,32 @@
+# BenQ variant — UNTESTED on hardware. Built from BenQ's official
+# RS232 Command Control Installation Guides (see README sources).
+# Golf-sim models covered by those guides include LK936ST, LU935ST,
+# LU960ST2, LK954ST. Available functions vary by model — check your
+# exact model's guide/manual before relying on this.
+#
+# Protocol: <CR>*<command>=<value>#<CR>   (8N1, no flow control)
+#   Power on:      <CR>*pow=on#<CR>
+#   Power off:     <CR>*pow=off#<CR>
+#   Power status:  <CR>*pow=?#<CR>   (exposed as a button, see
+#                                     projector-remote-benq.yaml;
+#                                     reply shows in the ESPHome log)
+#   Unsupported commands echo "Unsupported item".
+#
+# Baud rate: model-dependent and set in the projector OSD
+# (System Setup > Serial Port Setting / Baud Rate).
+#   - Some models default to 115200 (e.g. LU895UST guide).
+#   - Others list 9600/14400/19200/38400/57600/115200 with no single
+#     default (e.g. LU935ST, LK936ST-class guides).
+# 115200 is used here as the most common documented default.
+# CHECK YOUR PROJECTOR'S OSD SETTING and change baud_rate to match —
+# a baud mismatch is silent (no reply at all).
+#
+# Standby: BenQ guides note commands work when standby power is 0.5W
+# or a supported baud rate is set; if wake-from-standby fails, check
+# the projector's standby/network-standby menu settings.
+substitutions:
+  baud_rate: "115200"
+  power_on_cmd: "\r*pow=on#\r"
+  power_off_cmd: "\r*pow=off#\r"
+  power_query_cmd: "\r*pow=?#\r"
+  cooldown_ms: "15000"

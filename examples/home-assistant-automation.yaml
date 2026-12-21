@@ -1,0 +1,18 @@
+# Optional Home Assistant automation: put the projector to sleep at
+# 23:30 if it is still on. Adjust the entity ID and time to yours.
+# Add via Settings > Automations > Create > Edit in YAML, or merge
+# into your automations.yaml.
+alias: Projector off at 23:30
+description: Sleep the projector nightly if left on
+trigger:
+  - platform: time
+    at: "23:30:00"
+condition:
+  - condition: state
+    entity_id: switch.projector_remote_projector_power
+    state: "on"
+action:
+  - service: switch.turn_off
+    target:
+      entity_id: switch.projector_remote_projector_power
+mode: single

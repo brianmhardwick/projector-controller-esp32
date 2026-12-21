@@ -1,0 +1,9 @@
+# Optoma variant — PROVEN on hardware (GT2100HDR, Dec 2026).
+# Protocol: ~<ID><command> <value><CR>, ID 00 = all projectors.
+# 9600 8N1, no flow control. Reply: P (pass) / F (fail).
+# Source: GT2100HDR owner's manual, RS-232 protocol appendix.
+substitutions:
+  baud_rate: "9600"
+  power_on_cmd: "~0000 1\r"
+  power_off_cmd: "~0000 0\r"
+  cooldown_ms: "15000"

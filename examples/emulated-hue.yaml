@@ -1,0 +1,18 @@
+# Optional: expose ONLY the projector switch to Alexa locally via
+# Home Assistant's Emulated Hue bridge (no cloud subscription).
+# Merge into configuration.yaml, adjust the entity ID to yours, restart
+# HA, then run Alexa device discovery ("Alexa, discover devices").
+# Notes:
+# - Emulated Hue needs to listen on port 80 on an IP Alexa can reach.
+#   If something else already uses port 80 on your HA host, give HA a
+#   second IP address for the bridge or use Home Assistant Cloud instead.
+# - Expose only what you want voice to control; exposing everything
+#   creates duplicate/confusing Alexa devices.
+emulated_hue:
+  host_ip: 192.168.1.50   # <-- your HA host / bridge IP
+  listen_port: 80
+  expose_by_default: false
+  entities:
+    switch.projector_remote_projector_power:
+      name: "Projector"
+      hidden: false

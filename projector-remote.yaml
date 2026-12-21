@@ -1,0 +1,5 @@
+# Optoma variant (default) — proven on a GT2100HDR.
+# For BenQ, use projector-remote-benq.yaml instead.
+packages:
+  brand: !include brands/optoma.yaml
+  common: !include common.yaml

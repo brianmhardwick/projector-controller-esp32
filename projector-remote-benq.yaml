@@ -1,0 +1,15 @@
+# BenQ variant — UNTESTED on hardware (see brands/benq.yaml).
+# Before flashing: confirm your projector's OSD baud-rate setting
+# matches baud_rate in brands/benq.yaml.
+packages:
+  brand: !include brands/benq.yaml
+  common: !include common.yaml
+
+# BenQ supports a power-status query; reply appears in the ESPHome log.
+button:
+  - platform: template
+    name: "Query Projector Power Status"
+    on_press:
+      - uart.write:
+          id: proj_uart
+          data: "${power_query_cmd}"
